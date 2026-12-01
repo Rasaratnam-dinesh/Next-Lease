@@ -193,3 +193,32 @@ h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
 .member .member__role{margin-top:6px;color:var(--blue);font-weight:600;font-size:.95rem;line-height:1.4}
 .member .member__edu{margin-top:10px;color:var(--gray-text);font-size:.9rem}
 .member .member__exp{margin-top:10px;padding-top:10px;border-top:1px solid var(--gray);color:var(--blue-soft);font-size:.88rem;font-weight:600}
+
+
+/* ===== Footer links and credit ===== */
+.footer__brand .footer__links{margin-left:auto;display:flex;flex-direction:row;gap:8px 22px;flex-wrap:wrap;line-height:1.6}
+.footer__links .footer__link{margin-left:0}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px}
+.footer__note a{color:#fff;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}
+.footer__note a:hover{border-bottom-color:#fff}
+@media (max-width:767px){.footer__brand .footer__links{margin-left:0;width:100%}}
+@media (min-width:768px){.footer__bottom{padding-right:76px}}
+
+/* ===== Cookies policy popup ===== */
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.modal__backdrop{position:absolute;inset:0;background:rgba(6,38,77,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.modal__panel{position:relative;display:flex;flex-direction:column;width:min(900px,100%);height:min(90vh,860px);background:#f3f7fc;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(6,38,77,.45);animation:modalIn .25s ease}
+.modal__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;background:#fff;border-bottom:1px solid #dbe5f1}
+.modal__title{margin:0;font-size:1rem;color:var(--blue)}
+.modal__close{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.modal__close:hover{background:var(--blue-dark);transform:rotate(90deg)}
+.modal__close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.modal__frame{flex:1;width:100%;border:0;background:#f3f7fc}
+body.modal-open{overflow:hidden}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:767px){
+  .modal{padding:0;align-items:end}
+  .modal__panel{width:100%;height:92vh;height:92dvh;border-radius:22px 22px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.modal__panel{animation:none}}

@@ -39,3 +39,40 @@ form.addEventListener('submit', e => {
   status.textContent = 'Opening WhatsApp with your message.';
   form.reset();
 });
+
+
+// Cookies policy popup
+(function () {
+  var modal = document.getElementById('cookieModal');
+  var openLink = document.getElementById('openCookies');
+  if (!modal || !openLink) return;
+  var frame = modal.querySelector('.modal__frame');
+  var closeBtn = modal.querySelector('.modal__close');
+  var lastFocus = null;
+
+  function openModal(e) {
+    e.preventDefault();
+    lastFocus = document.activeElement;
+    if (!frame.getAttribute('src')) frame.setAttribute('src', frame.dataset.src);
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    closeBtn.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus) lastFocus.focus();
+  }
+  openLink.addEventListener('click', openModal);
+  modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'nextlease-close-cookies') closeModal();
+    if (e.data.type === 'nextlease-go-contact') {
+      closeModal();
+      var t = document.getElementById('contact');
+      if (t) t.scrollIntoView();
+    }
+  });
+})();
