@@ -2,5 +2,8 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/admin.nextlease.lk/
-    - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R *.html css js images $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/css $DEPLOYPATH/js $DEPLOYPATH/images
+    - /bin/cp -f *.html $DEPLOYPATH
+    - /bin/cp -Rf css/. $DEPLOYPATH/css/
+    - /bin/cp -Rf js/. $DEPLOYPATH/js/
+    - /bin/cp -Rf images/. $DEPLOYPATH/images/
